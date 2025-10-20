@@ -9,3 +9,6 @@ export function addToCart(product) {
   // Save to localStorage
   localStorage.setItem('cart', JSON.stringify(cart));
 }
+
+
+

@@ -1,5 +1,6 @@
 import { fetchProducts } from './api.js';
-import { addToCart } from './controller.js';
+import { addToCart } from './cart.js';
+import { currentData } from './main.js';
 
 /* const mainContent = document.getElementById("mainContent");
 
@@ -20,8 +21,8 @@ export async function productCard() {
   });
 } */
 
-  export async function productCard() {
-  const products = await fetchProducts();
+  export async function renderProductCard() {
+  const products = await fetchProducts(); // indsæt den fetch jeg ender med at bruge
   const mainContent = document.getElementById("mainContent");
   mainContent.innerHTML = "";
 
@@ -33,11 +34,11 @@ export async function productCard() {
     card.innerHTML = `
       <img src="${product.thumbnail}" alt="${product.title}">
       <h2>${product.title}</h2>
-      <h3>${product.description}</h3>
+      <p>${product.description}</p>
       <button>Buy Now!</button>
     `;
 
-    // ✅ Add event listener instead of inline onclick
+    
     const buyButton = card.querySelector("button");
     buyButton.addEventListener("click", () => addToCart(product));
 

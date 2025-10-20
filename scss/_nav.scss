@@ -1,0 +1,5 @@
+@use './mixins';
+
+.nav-main {
+  @include mixins.flex(row, 20px, space-between, stretch);
+}

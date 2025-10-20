@@ -1,4 +1,9 @@
-section{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+@use './mixins';
+@use './nav';
+@use './variables';
+
+#mainContent {
+  @include mixins.grid(4);
+  gap: 20px;
+  font-family: variables.$font-stack;
 }

@@ -1,26 +1,13 @@
 import { currentData, setCurrentData } from './main.js';
 
-fetch('https://dummyjson.com/products')
-.then(res => res.json())
-.then(console.log);
 
 
-// async version
+
 const productURL = 'https://dummyjson.com/products';
 
 
-// Fetch the products
-/* export async function fetchProducts() {
-  try {
-    const response = await fetch(productURL);
-    const data = await response.json();
-    return data.products;
-  } catch (error) {
-    console.error('Fetch error:', error);
-  }
-} */
 
-  // opdateret så man kan søge efter specifikke kategorier
+  // opdateret så man kan søge efter specifikke kategorier (mulig løsning)
 export async function fetchProducts(category = null) {
   try {
     const url = category
@@ -53,12 +40,31 @@ const laptops = await fetchProducts('laptops');
 // opdaterer currentData
 async function loadProducts() {
   const products = await fetchProducts();
-  setCurrentData(products); // ✅ update via setter
+  setCurrentData(products);
   console.log(currentData);
-  
 }
 loadProducts()
 
+
+
+// simpleste versioner 
+async function getProducts(){
+  const response = await fetch('https://dummyjson.com/products');
+  const data = await response.json();
+  return data.products;
+}
+
+
+// getProducts().then(products => console.log("getProducts", products));
+
+
+async function getCategories() {
+  const response = await fetch('https://dummyjson.com/products/categories');
+  const data = await response.json();
+  return data;
+}
+
+// getCategories().then(categories => console.log("getCategories", categories));
 
 
 

@@ -1,0 +1,106 @@
+/* midlertidig indtil jeg får scss compiler til at virker >:( */
+
+body {
+  font-family: sans-serif;
+  margin: 2rem;
+  background: #f9f9f9;
+}
+.max-width{
+  max-width: 1300px;
+  margin: auto;
+}
+
+ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-global {
+  display: flex;
+  justify-content: space-between;
+}
+.nav-global ul {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+#mainContent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.productCard {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  width: 200px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.productCard img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.productCard button{
+  margin: 20px 0;
+}
+
+.cartDropdown {
+  position: relative;
+  display: inline-block;
+}
+.cartMenu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: white;
+  border: 1px solid #ddd;
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 1rem;
+  z-index: 10;
+}
+.hidden {
+  display: none;
+}
+.cartMenu ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cartMenu li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.cartMenu img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+#thankYouMessage {
+  text-align: center;
+  margin-top: 2rem;
+}
+#thankYouMessage.hidden {
+  display: none;
+}
+
+
+@media (max-width: 600px){
+  .nav-global{
+    flex-direction: column;
+    margin-bottom: 50px;
+  }
+}

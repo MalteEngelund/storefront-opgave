@@ -1,23 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Store Front</title>
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script src="assets/js/main.js" type="module"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storefront</title>
+<link rel="stylesheet" href="assets/css/temp.css">
+<script type="module" src="assets/js/mainV2.js"></script>
 </head>
 <body>
-  <section id="mainContent">
-    <!-- Maybe like this V -->
-    <!-- <div>
-      <header>Title</header>
-      <img src="" alt="">
-      <div>Category</div>
-      <div>Description</div>
-      <div>price</div>
-      <button>Buy Now!</button>
-    </div> -->
-  </section>
+  <nav class="nav-global">
+    <ul>
+      <li>
+        <input type="text" id="searchBar" placeholder="Search products...">
+        <button id="searchBtn">Search</button>
+      </li>
+      
+      <li>
+        <select id="categorySelect">
+          <option value="">All Categories</option>
+        </select>
+      </li>
+    </ul>
+    <!-- Cart dropdown -->
+    <div class="cartDropdown">
+      <button id="cartToggle">🛒 Cart (<span id="cartCount">0</span>)</button>
+      <div id="cartMenu" class="cartMenu hidden">
+        <ul id="cartList"></ul>
+        <p id="cartTotal">Total: $0.00</p>
+        <button id="checkoutBtn">Buy</button>
+      </div>
+    </div>
+  </nav>
+  <div class="max-width">
+
+<main id="mainContent"></main>
+
+<section id="thankYouMessage" class="hidden">
+  <h2>Thank you for your purchase!</h2>
+  <!-- <img src="thank_you.png" alt="Thank you illustration"> -->
+  <button id="continueShoppingBtn">Continue shopping</button>
+</section>
+</div>
 </body>
 </html>

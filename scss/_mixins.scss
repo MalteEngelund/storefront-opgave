@@ -1,0 +1,11 @@
+@mixin grid($count){
+  display: grid;
+  grid-template-columns: repeat($count, 1fr);
+}
+@mixin flex($direction: row, $gap: 1rem, $justify: flex-start, $align: stretch) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
